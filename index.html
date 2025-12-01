@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dheeraj Maharaj Tilhoo | Mobile & Flutter Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --bg-elevated: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-2: #a855f7;
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --nav-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .noise-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.09;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.5;
+      mix-blend-mode: screen;
+      z-index: -2;
+      animation: float 18s ease-in-out infinite alternate;
+    }
+
+    .orb.orb-a {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, transparent 65%);
+      top: -80px;
+      left: -40px;
+    }
+
+    .orb.orb-b {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle at 70% 70%, #a855f7, transparent 65%);
+      bottom: -120px;
+      right: -40px;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate3d(40px, -40px, 0) scale(1.05);
+      }
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 0.4));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-inline: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 14px;
+      background: conic-gradient(from 140deg, #38bdf8, #a855f7, #22c55e, #38bdf8);
+      padding: 2px;
+    }
+
+    .brand-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text span:first-child {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .brand-text strong {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-soft);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease-out;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.2s ease-out;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 6px 12px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.95));
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #38bdf8, #0ea5e9);
+      color: #0b1120;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 24px 55px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.88);
+      border-color: var(--border-subtle);
+      color: var(--text-soft);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 163, 184, 0.7);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 2fr);
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero-eyebrow {
+      align-self: flex-start;
+    }
+
+    .hero-title {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 3vw + 1.2rem, 3.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-soft);
+      max-width: 39rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+    }
+
+    .hero-meta span {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.9));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .profile-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.96));
+      padding: 20px 18px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(130deg, rgba(56, 189, 248, 0.9), transparent, rgba(168, 85, 247, 0.9));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #e5e7eb;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar::after {
+      content: "Flutter";
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: rgba(15, 23, 42, 0.86);
+      border-radius: 999px;
+      padding: 3px 7px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .profile-header-text h1 {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-header-text p {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    .profile-header-text .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      margin-top: 7px;
+      color: var(--text-soft);
+    }
+
+    .meta-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .profile-body {
+      display: grid;
+      grid-template-columns: 1.3fr 1.1fr;
+      gap: 16px;
+      align-items: flex-start;
+      font-size: 12px;
+    }
+
+    .profile-body h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .timeline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-top: 4px;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.32);
+    }
+
+    .timeline-content strong {
+      font-size: 11px;
+    }
+
+    .timeline-content span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .profile-tags span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+    }
+
+    .profile-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-soft);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .profile-links a {
+      text-decoration: none;
+      font-size: 11px;
+      color: var(--text-soft);
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease-out;
+    }
+
+    .profile-links a:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .section {
+      margin-bottom: 70px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-title span {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .section-title h2 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 360px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.45), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transform-origin: center;
+      transition: transform 0.24s ease-out, box-shadow 0.24s ease-out, border-color 0.2s ease-out, background 0.3s ease-out;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.15), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.95);
+      border-color: rgba(148, 163, 184, 0.7);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-badge {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-soft);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .pill-row span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--text-soft);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skills-column h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .skill-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag-row span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--text-soft);
+    }
+
+    .timeline {
+      border-left: 1px solid rgba(148, 163, 184, 0.35);
+      padding-left: 18px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-entry {
+      position: relative;
+    }
+
+    .timeline-entry::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #0ea5e9);
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.3);
+    }
+
+    .timeline-entry h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-entry .role {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .timeline-entry .period {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .timeline-entry ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-soft);
+      display: grid;
+      gap: 4px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .cert-badge {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 8px 14px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .cert-badge span:nth-child(1) {
+      font-weight: 500;
+    }
+
+    .cert-badge span:nth-child(2) {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .lang-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-pill span:nth-child(2) {
+      color: var(--text-soft);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 22px 20px 18px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.97));
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .contact-card h3 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 400px;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .contact-details a,
+    .contact-details span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .contact-details a {
+      color: var(--accent);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px 40px;
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.98));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s;
+      z-index: 40;
+      color: var(--text-soft);
+      font-size: 18px;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .profile-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner {
+        padding-inline: 14px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        margin-bottom: 56px;
+      }
+
+      main {
+        padding-inline: 14px;
+      }
+
+      footer {
+        padding-inline: 14px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-meta span {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <div class="brand-mark-inner">DT</div>
+        </div>
+        <div class="brand-text">
+          <span>Portfolio</span>
+          <strong>Dheeraj Maharaj Tilhoo</strong>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Highlights</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Open to impactful mobile projects</span>
+        </div>
+        <a class="btn btn-ghost" href="mailto:dheeraj.tilhoo@gmail.com">Say hello</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left reveal">
+        <div class="hero-eyebrow pill">
+          <span class="pill-dot"></span>
+          <span>Lead Mobile & Flutter Engineer</span>
+        </div>
+
+        <h1 class="hero-title">
+          Building thoughtful <span class="highlight">mobile experiences</span>
+          from concept to the app stores.
+        </h1>
+
+        <p class="hero-subtitle">
+          I'm Dheeraj, a Mauritius-based engineer with 6+ years in software and 4+ years specialising in Flutter. I
+          design, ship, and maintain production-ready apps that feel fast, intuitive, and reliable across Android and
+          iOS.
+        </p>
+
+        <div class="hero-meta">
+          <span>Based in Phoenix, Mauritius</span>
+          <span>Leading mobile at XEFI Center Mauritius</span>
+          <span>Available for collaboration & consulting</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            <span>Let's build something</span>
+            <span>↗</span>
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/dheeraj-t-98aa9b145/" target="_blank"
+            rel="noreferrer">
+            <span>View LinkedIn</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/dtilhoo" target="_blank" rel="noreferrer">
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right reveal" aria-label="Profile snapshot">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="avatar">DT</div>
+            <div class="profile-header-text">
+              <h1>Dheeraj Maharaj Tilhoo</h1>
+              <p>Lead Mobile Developer & Flutter Specialist</p>
+              <div class="meta-row">
+                <span class="meta-pill">6+ years in software</span>
+                <span class="meta-pill">4+ years in Flutter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-body">
+            <div>
+              <h2>Currently</h2>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <strong>Lead Mobile Developer</strong>
+                  <span>XEFI Center Mauritius · 2023 — Present</span>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <strong>Flutter Developer</strong>
+                  <span>XEFI Center Mauritius · 2022 — 2023</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2>Focus</h2>
+              <div class="profile-tags">
+                <span>Flutter architecture</span>
+                <span>Mobile app design</span>
+                <span>CI/CD pipelines</span>
+                <span>Mentoring dev teams</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-footer">
+            <div>Previously at iFox Code, ELCA, Mauritius Telecom, and Accenture.</div>
+            <div class="profile-links">
+              <a href="tel:+23057833553"><span>☎</span><span>Call</span></a>
+              <a href="mailto:dheeraj.tilhoo@gmail.com"><span>✉</span><span>Email</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="section-header">
+        <div class="section-title">
+          <span>About</span>
+          <h2>Engineer, problem-solver, mentor.</h2>
+        </div>
+        <p class="section-subtitle">
+          From telecom-scale products to SaaS platforms, I help teams design robust mobile architectures, streamline
+          release cycles, and create interfaces users actually enjoy.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Built for production from day one</div>
+              <div class="card-meta">Apps that ship, scale, and stay maintainable.</div>
+            </div>
+            <span class="card-badge">Architecture & Delivery</span>
+          </div>
+          <div class="card-body">
+            Over the last 6+ years I've worked across telecom, consulting, and product teams, designing Flutter
+            applications from the ground up, integrating REST APIs, and managing the full lifecycle from code to
+            app-store deployment.
+          </div>
+          <div class="pill-row">
+            <span>Flutter & Dart</span>
+            <span>Clean architecture</span>
+            <span>REST integrations</span>
+            <span>CI/CD automation</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Leading teams, not just code</div>
+              <div class="card-meta">Helping developers grow while keeping quality high.</div>
+            </div>
+            <span class="card-badge">Leadership</span>
+          </div>
+          <div class="card-body">
+            At XEFI I mentor junior and mid-level Flutter developers, define coding standards, and coordinate sprint
+            deliverables. I work closely with product owners and customers to break down complex requirements into clean,
+            shippable experiences.
+          </div>
+          <div class="pill-row">
+            <span>Mentoring</span>
+            <span>Code reviews</span>
+            <span>Agile / Scrum</span>
+            <span>Customer collaboration</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section reveal">
+      <div class="section-header">
+        <div class="section-title">
+          <span>Experience</span>
+          <h2>Timeline of the journey so far.</h2>
+        </div>
+        <p class="section-subtitle">
+          A quick snapshot of where I've been investing my time and what I focused on at each step.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-entry">
+          <h3>XEFI Center Mauritius</h3>
+          <div class="role">Lead Mobile Developer · June 2023 — Present</div>
+          <div class="period">Mauritius · Full-time</div>
+          <ul>
+            <li>Lead Flutter mobile development, crafting applications that simplify and enhance customer experience.</li>
+            <li>Mentor junior and mid-level developers and enforce code quality & architectural standards.</li>
+            <li>Design and maintain CI/CD pipelines to keep releases predictable and fast.</li>
+            <li>Collaborate directly with customers on requirements, proposals, and technical decisions.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-entry">
+          <h3>XEFI Center Mauritius</h3>
+          <div class="role">Flutter Developer · May 2022 — June 2023</div>
+          <div class="period">Mauritius · Full-time</div>
+          <ul>
+            <li>Developed cross-platform mobile apps deployed on Google Play and the App Store.</li>
+            <li>Worked in a fast-paced agile environment with frequent feedback cycles.</li>
+            <li>Helped plan sprints and align technical tasks with business priorities.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-entry">
+          <h3>iFox Code Ltd</h3>
+          <div class="role">Senior Software Engineer · Jan 2022 — May 2022</div>
+          <div class="period">Mauritius · Full-time</div>
+          <ul>
+            <li>Designed and implemented Flutter mobile architectures for client projects.</li>
+            <li>Handled end-to-end delivery, from requirements to deployment on major app stores.</li>
+            <li>Participated in client workshops and technical discussions.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-entry">
+          <h3>Information Technology ELCA</h3>
+          <div class="role">Senior Software Engineer · Aug 2021 — Jan 2022</div>
+          <div class="period">Mauritius · Full-time</div>
+          <ul>
+            <li>Developed Flutter apps using Cubit for state management in an agile setup.</li>
+            <li>Collaborated with cross-functional teams and customers on complex projects.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-entry">
+          <h3>Mauritius Telecom</h3>
+          <div class="role">Application Developer · May 2018 — Aug 2021</div>
+          <div class="period">Mauritius · Full-time</div>
+          <ul>
+            <li>Implemented mobile apps for iOS, Android, and Huawei using Flutter.</li>
+            <li>Automated daily operations and monitoring via Python scripting.</li>
+            <li>Built CMS backends with Node.js, MongoDB, Angular, and Vue.js SPAs.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-entry">
+          <h3>Accenture Services Ltd</h3>
+          <div class="role">Associate Software Engineer · Aug 2017 — May 2018</div>
+          <div class="period">Mauritius · Full-time</div>
+          <ul>
+            <li>Worked as a SAP ABAP developer and collaborated on reducing bugs in enterprise systems.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section reveal">
+      <div class="section-header">
+        <div class="section-title">
+          <span>Skills</span>
+          <h2>The toolbox I use every day.</h2>
+        </div>
+        <p class="section-subtitle">
+          A mix of languages, frameworks, and ways of working that help turn ideas into polished applications.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skills-column">
+          <h3>Core</h3>
+          <div class="skill-tag-row">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>Mobile app development</span>
+            <span>MVVM / MVC</span>
+            <span>OOP</span>
+            <span>REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skills-column">
+          <h3>Web & Frontend</h3>
+          <div class="skill-tag-row">
+            <span>Typescript</span>
+            <span>Javascript</span>
+            <span>HTML / CSS</span>
+            <span>SPA development</span>
+            <span>Angular</span>
+            <span>Vue.js</span>
+          </div>
+        </div>
+
+        <div class="skills-column">
+          <h3>Delivery & Teams</h3>
+          <div class="skill-tag-row">
+            <span>Git & GitFlow</span>
+            <span>Agile / Scrum</span>
+            <span>CI/CD pipelines</span>
+            <span>Mentoring</span>
+            <span>Store deployment</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <div class="section-header">
+        <div class="section-title">
+          <span>Highlights</span>
+          <h2>Work I'm proud to stand behind.</h2>
+        </div>
+        <p class="section-subtitle">
+          A selection of impact areas from telecom-scale apps to enterprise tools and SaaS platforms.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Telecom mobile ecosystem</div>
+              <div class="card-meta">Multi-platform customer apps at Mauritius Telecom.</div>
+            </div>
+            <span class="card-badge">Production</span>
+          </div>
+          <div class="card-body">
+            Contributed to mobile applications used by thousands of customers, handling billing, services, and support
+            while ensuring smooth rollouts across Android, iOS, and Huawei devices.
+          </div>
+          <div class="pill-row">
+            <span>Flutter</span>
+            <span>Multi-store deployment</span>
+            <span>Monitoring & automation</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Enterprise Flutter platforms</div>
+              <div class="card-meta">Solutions for XEFI and consulting clients.</div>
+            </div>
+            <span class="card-badge">Product</span>
+          </div>
+          <div class="card-body">
+            Designed mobile architectures and release flows for business-critical applications, aligning end-user
+            experience with maintainable codebases and sustainable delivery practices.
+          </div>
+          <div class="pill-row">
+            <span>Architectures</span>
+            <span>State management</span>
+            <span>Agile delivery</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <div class="section-title">
+          <span>Background</span>
+          <h2>Education, languages & certifications.</h2>
+        </div>
+        <p class="section-subtitle">
+          A blend of engineering foundations and continuous learning around UX, cloud, and professional communication.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">B(Eng) Electrical & Electronic Engineering</div>
+              <div class="card-meta">University of Mauritius · 2013 — 2017</div>
+            </div>
+            <span class="card-badge">Degree</span>
+          </div>
+          <div class="card-body">
+            Conducted research on the cost-effectiveness of grid-tied and stand-alone PV distributed generators, later
+            published at ICEECC (2019).
+          </div>
+
+          <div style="margin-top:12px;">
+            <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-soft);margin-bottom:6px;">Languages</h3>
+            <div class="lang-row">
+              <div class="lang-pill">
+                <span>English</span>
+                <span>Native</span>
+              </div>
+              <div class="lang-pill">
+                <span>French</span>
+                <span>Native</span>
+              </div>
+              <div class="lang-pill">
+                <span>Mauritian Creole</span>
+                <span>Native</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Selected certifications</div>
+              <div class="card-meta">Continuous learning that shapes how I build.</div>
+            </div>
+            <span class="card-badge">Certifications</span>
+          </div>
+
+          <div class="cert-grid" style="margin-top:10px;">
+            <div class="cert-badge">
+              <span>IELTS</span>
+              <span>Band 8.0</span>
+            </div>
+            <div class="cert-badge">
+              <span>TEF (C1)</span>
+              <span>French proficiency</span>
+            </div>
+            <div class="cert-badge">
+              <span>Google Play Academy</span>
+              <span>Store Listing</span>
+            </div>
+            <div class="cert-badge">
+              <span>Google UX Design</span>
+              <span>Foundations</span>
+            </div>
+            <div class="cert-badge">
+              <span>Linux LPI LE-1</span>
+              <span>Systems</span>
+            </div>
+            <div class="cert-badge">
+              <span>VMWare Virtualisation</span>
+              <span>Essentials</span>
+            </div>
+            <div class="cert-badge">
+              <span>Blockchain Apps</span>
+              <span>Middlesex University</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="section-header">
+        <div class="section-title">
+          <span>Contact</span>
+          <h2>Got an idea? Let's talk.</h2>
+        </div>
+        <p class="section-subtitle">
+          Whether you need a new Flutter app, want to refactor an existing codebase, or just need architecture advice,
+          I'm always happy to chat.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <h3>Tell me about your next product.</h3>
+          <p>
+            The best projects start with a conversation. Share a bit about your goals, and I'll follow up with ideas on
+            how we can bring them to life.
+          </p>
+        </div>
+
+        <div class="contact-details">
+          <a href="mailto:dheeraj.tilhoo@gmail.com">
+            <span>✉</span>
+            <span>dheeraj.tilhoo@gmail.com</span>
+          </a>
+          <a href="tel:+23057833553">
+            <span>☎</span>
+            <span>+230 57 83 35 53</span>
+          </a>
+          <a href="https://www.linkedin.com/in/dheeraj-t-98aa9b145/" target="_blank" rel="noreferrer">
+            <span>in</span>
+            <span>LinkedIn profile</span>
+          </a>
+          <a href="https://github.com/dtilhoo" target="_blank" rel="noreferrer">
+            <span>☁</span>
+            <span>GitHub projects</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Dheeraj Maharaj Tilhoo. All rights reserved.</span>
+    <span>Built with a love for clean architecture, good UX, and reliable releases.</span>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const yearSpan = document.getElementById("year");
+    yearSpan.textContent = new Date().getFullYear();
+
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 320) {
+        backToTop.classList.add("show");
+      } else {
+        backToTop.classList.remove("show");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+
+</html>
